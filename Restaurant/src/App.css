@@ -1,0 +1,250 @@
+:root {
+  color-scheme: light;
+  font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe Print', cursive, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #334155;
+  background: #f7f3ff;
+  --surface: #ffffff;
+  --surface-dark: #f0e9ff;
+  --border: #e5d7ff;
+  --primary: #9c92ff;
+  --primary-hover: #7f76ff;
+  --danger: #f191b1;
+  --text-strong: #29324a;
+  --text-muted: #5b6175;
+  --shadow: 0 12px 30px rgba(83, 63, 123, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.app-shell {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 20px 32px;
+}
+
+.hero-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding: 20px 24px;
+  background: linear-gradient(135deg, #eff6ff 0%, #e0f2fe 100%);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+.hero-header h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 2vw, 2.3rem);
+}
+
+.hero-header p {
+  margin: 8px 0 0;
+  color: var(--text-muted);
+  max-width: 580px;
+}
+
+.summary {
+  display: grid;
+  gap: 4px;
+  text-align: right;
+}
+
+.summary strong {
+  display: block;
+  color: var(--text-strong);
+}
+
+.summary span {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) 1fr;
+  gap: 24px;
+}
+
+.form-section,
+.list-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.form-section h2,
+.list-section h2 {
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+
+.reservation-form {
+  display: grid;
+  gap: 16px;
+}
+
+.reservation-form label {
+  display: grid;
+  gap: 8px;
+  color: var(--text-strong);
+}
+
+.time-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.time-input-row input,
+.time-input-row select {
+  width: auto;
+  min-width: 64px;
+}
+
+.time-input-row span {
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.reservation-form input,
+.reservation-form select {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: #fff;
+  color: var(--text-strong);
+}
+
+.reservation-form input:focus,
+.reservation-form select:focus {
+  outline: 2px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 2px;
+}
+
+.error-message {
+  margin: 0;
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+.primary-button,
+.cancel-button {
+  cursor: pointer;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-weight: 700;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.primary-button {
+  background: var(--primary);
+  color: white;
+}
+
+.primary-button:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.list-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.search-label {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  max-width: 360px;
+}
+
+.search-label input {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.reservation-grid {
+  display: grid;
+  gap: 18px;
+  margin-top: 40px;
+}
+
+.reservation-card {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  border-radius: 18px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.card-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.card-label {
+  color: var(--text-muted);
+}
+
+.cancel-button {
+  margin-top: 4px;
+  background: #fef2f2;
+  color: var(--danger);
+}
+
+.cancel-button:hover {
+  background: #fee2e2;
+  transform: translateY(-1px);
+}
+
+.empty-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 180px;
+  color: var(--text-muted);
+  border-radius: 16px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+}
+
+@media (max-width: 900px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+
+  .summary {
+    text-align: left;
+  }
+}
